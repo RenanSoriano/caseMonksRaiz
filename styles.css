@@ -1,0 +1,263 @@
+body {
+    margin: 0;
+    padding: 0;
+   /*  background: #2D2D2D; */
+    font-family: 'Roboto', sans-serif;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+}
+.logo {
+	width: 93.3px;
+    height: 16px;
+    opacity: 1;
+	display: block;
+}
+.hamburguer-btn {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+.hamburguer-icon {
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+    color: #EAE8E4;
+    background: currentColor;
+    box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+}
+
+/* Transparent header overlay */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 10;
+    background: transparent;
+
+}
+.nav-links {
+    display: none;
+}
+.nav-links a {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700; 
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1; 
+    letter-spacing: 0;
+    text-decoration: none;
+    color: #2D2D2D;
+    position: relative;
+    padding-left: 1.2em; 
+    display: block;
+}
+.nav-links a::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #2D2D2D; 
+    font-size: 1.2em;
+    line-height: 1;
+}
+.nav-links.show {
+    display: flex;
+    flex-direction: column;
+    height: 272px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    gap: 24px;
+    opacity: 1;
+    padding-top: 32px;
+    padding-right: 24px;
+    padding-bottom: 80px;
+    padding-left: 24px;
+    background: #DFBBFE;
+    margin-top: -16px; 
+    z-index: -1;
+}
+.back-btn {
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 32px;
+    cursor: pointer;
+}
+.back-arrow-img {
+    width: 58.6px;
+    height: 83.7px;
+}
+header.nav-open {
+    border-bottom-left-radius: 8px;  
+    border-bottom-right-radius: 8px;
+    overflow: visible; 
+    background-color: #2D2D2D;
+}
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 64px;
+    padding: 24px 32px;
+    gap: 16px;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+/* Top banner grid layout */
+#top-banner {
+    display: grid;
+    grid-template-columns: 1fr minmax(340px, 640px);
+    grid-template-rows: 1fr;
+    align-items: start;
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    background: #2D2D2D;
+    overflow: hidden;
+    color: #EAE8E4;
+    padding-top: 0;
+}
+
+.banner-content {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    max-width: 520px;
+    margin-left: 7vw;
+    height: 363px;
+    padding-top: calc(64px + 16px);
+/*     margin-top: 120px;  space below header */ 
+    z-index: 2;
+    gap: 0px;
+}
+
+.banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* 8px between title and subtitle */
+    width: 100%;
+    max-width: 520px;
+}
+.banner-title {
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+    line-height: 1.02;
+    font-size: clamp(32px, 6vw, 56px);
+    letter-spacing: -0.02em;
+    width: 100%;
+    /* height: 84px; */
+}
+
+.banner-subtitle {
+    font-weight: 400;
+    color: #BFBFBF;
+    margin: 0;
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.6;
+    width: 100%;
+    max-width: 420px;
+}
+
+
+.scroll-icon {
+    /* margin-top: 48px;
+    width: 56px;
+    height: auto;
+    opacity: 0.95;
+    align-self: flex-start; */
+    width: 38px;
+    height: 51px;
+    align-self: flex-start;
+    width: 38;
+    gap: 10px;
+    opacity: 1;
+    padding-right: 1px;
+    padding-left: 1px;
+}
+
+
+.banner-logo {
+    grid-column: 2; 
+    grid-row: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    overflow: visible;
+    position: absolute;
+    right: -6vw;
+    top: 0;
+    width: min(90vw, 640px);
+    max-width: 640px;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 1;
+    /* transform: rotate(-10deg); */
+    pointer-events: none;
+    z-index: 1;
+
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    #top-banner {
+        grid-template-columns: 1fr 1fr;
+    }
+    .banner-content {
+        margin-left: 4vw;
+        padding-top: calc(64px + 16px);
+        max-width: 90vw;
+    }
+    .banner-logo {
+        width: 340px;
+        right: -12vw;
+        height: 100vh;
+    }
+}
+
+@media (max-width: 600px) {
+    #top-banner {
+        grid-template-columns: 1fr;
+        min-height: 90vh;
+        padding-bottom: 32px;
+    }
+    .banner-content {
+        margin-left: 6vw;
+        padding-top: calc(64px + 16px);
+        max-width: 94vw;
+    }
+    .banner-logo {
+        position: absolute;
+        top: -24px;
+        left: 30%;
+        transform: translateX(-100%)  ;
+        width: 260px;
+        height: auto;
+        max-width: 80vw;
+        z-index: 0;
+        opacity: 0.7;
+    }
+    .scroll-icon {
+        margin-top: 32px;
+        width: 40px;
+    }
+}
+
+/* Keep nav styles as before, but make links visible over banner */
+.nav-links a {
+    color: #2D2D2D;
+}
+.nav-links a::before {
+    color: #2D2D2D;
+}

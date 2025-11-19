@@ -1,0 +1,206 @@
+
+header {
+    background-color: #2D2D2D;
+    opacity: 1;
+    position: relative; 
+    width: 100%;
+}
+.header-inner{
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+    width: 100%;
+    min-height: 48px;
+    padding: 16px 24px;
+    gap: 16px;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;    /* remove default browser gap */
+    padding: 0;
+}
+
+.logo-container {
+	display: flex;
+	align-items: center;
+}
+
+.logo {
+	width: 93.3px;
+    height: 16px;
+    opacity: 1;
+	display: block;
+}
+.nav-links {
+    display: none;
+}
+.nav-links a {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700; 
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1; 
+    letter-spacing: 0;
+    text-decoration: none;
+    color: #2D2D2D;
+    position: relative;
+    padding-left: 1.2em; 
+    display: block;
+}
+.nav-links a::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #2D2D2D; 
+    font-size: 1.2em;
+    line-height: 1;
+}
+.nav-links.show {
+    display: flex;
+    flex-direction: column;
+    height: 272px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    gap: 24px;
+    opacity: 1;
+    padding-top: 24px;
+    padding-right: 24px;
+    padding-bottom: 80px;
+    padding-left: 24px;
+    background: #DFBBFE;
+    margin-top: -12px; 
+    z-index: -1;
+}
+.back-btn {
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 32px;
+    cursor: pointer;
+}
+.back-arrow-img {
+    width: 58.6px;
+    height: 83.7px;
+}
+header.nav-open {
+    border-bottom-left-radius: 8px;  
+    border-bottom-right-radius: 8px;
+    overflow: visible; 
+}
+
+/* #top-banner {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    min-height: 88vh;  almost full viewport, adjust as needed 
+    padding: 48px 5%;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #2D2D2D 0%, #2D2D2D 60%, rgba(0,0,0,0) 100%);
+    overflow: hidden;
+    color: #EAE8E4;
+}
+
+.banner-content {
+    max-width: 560px;
+    z-index: 2;  keep content above decorative image 
+}
+
+.banner-title {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 18px 0;
+    line-height: 1.02;
+    font-size: clamp(32px, 6.8vw, 56px);
+    letter-spacing: -0.02em;
+}
+
+.banner-subtitle {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    color: #BFBFBF;
+    margin: 0 0 24px 0;
+    font-size: clamp(14px, 2.4vw, 18px);
+    line-height: 1.6;
+}
+
+.banner-logo {
+    position: absolute;
+    right: -6%;
+    top: 6%;
+    width: clamp(280px, 50vw, 680px);
+    height: auto;
+    opacity: 1;
+    transform: rotate(-10deg) translateZ(0);
+    pointer-events: none;
+    mix-blend-mode: normal;  try overlay/soft-light for different effects 
+}
+header.nav-open {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    overflow: visible;
+}
+.scroll-icon {
+    position: absolute;
+    left: 28px;
+    bottom: 28px;
+    width: 48px;
+    height: auto;
+    opacity: 0.95;
+    z-index: 3;
+}
+@media (max-width: 767px) {
+    #top-banner {
+        min-height: 72vh;
+        padding: 32px 20px;
+    }
+    .banner-logo {
+        right: -20%;
+        top: 12%;
+        width: 320px;
+        transform: rotate(-8deg) scale(0.9);
+    }
+    .scroll-icon {
+        left: 18px;
+        bottom: 18px;
+        width: 40px;
+    }
+} */
+@media (min-width: 768px) {
+    .nav-links {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+    }
+    .hamburguer-btn {
+        display: none;
+    }
+}
+
+/* simples estilo do botão hamburger */
+.hamburguer-btn {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+.hamburguer-icon {
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+    color: #EAE8E4;
+    background: currentColor;
+    box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+}
+/* Se precisar centralizar ou adicionar itens à direita, use:
+header { justify-content: space-between; }
+*/
+
